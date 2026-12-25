@@ -23,7 +23,7 @@ COPY --from=builder / /
 
 RUN mkdir -p /usr/local/share/pnpm
 ENV PNPM_HOME /usr/local/share/pnpm
-ENV PATH ${PNPM_HOME}:${PATH}
+ENV PATH ${PNPM_HOME}/bin:${PNPM_HOME}:${PATH}
 ENV NODE_ENV production
 
 WORKDIR /app
