@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.0.1](https://github.com/sqlwwx/docker-node/compare/v3.0.0...v3.0.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* add pnpm bin dir to PATH ([74150c8](https://github.com/sqlwwx/docker-node/commit/74150c84fa8368c4bff26662eae93cc5bd9e535a))
+
 ## [3.0.0](https://github.com/sqlwwx/docker-node/compare/v2.0.0...v3.0.0) (2026-12-25)
 
 ## [2.0.0](https://github.com/sqlwwx/docker-node/compare/v1.1.6...v2.0.0) (2024-11-15)
