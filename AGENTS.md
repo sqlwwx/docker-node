@@ -33,4 +33,5 @@
 
 - `make build` 需要外网（`mirrors.aliyun.com`、`registry.npmmirror.com`、Docker Hub）和 Docker daemon；`Dockerfile.builder` 依赖本地 `sqlwwx/node-git:latest`，单独构建它之前须先构建 base 与 git 镜像。
 - `git-restore-mtime` 是入库文件（`Dockerfile.builder` 用 `ADD` 引入），已不再在构建时下载；别把它加进 `.dockerignore`。
+- 基础镜像 `PATH` 必须包含 `${PNPM_HOME}/bin`：pnpm 12（node:26-alpine 上 `npm i -g pnpm` 装到的版本）把全局 bin 放 `$PNPM_HOME/bin`，缺了它 `pnpm i -g` 直接报 `ERR_PNPM_GLOBAL_BIN_DIR_NOT_IN_PATH`（`Dockerfile:26`）。
 - `make publish`、`make patch|minor|major`、CI 都有远程副作用（推镜像 / 推代码与 tag），执行前确认。
