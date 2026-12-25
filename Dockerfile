@@ -1,4 +1,5 @@
-FROM node:26-alpine as builder
+ARG NODE_VERSION=26
+FROM node:${NODE_VERSION}-alpine AS builder
 
 RUN sed -i 's/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g' /etc/apk/repositories \
   && apk update -v && apk upgrade -v \
